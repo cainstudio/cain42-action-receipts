@@ -1,0 +1,9 @@
+{
+  "policy": {"denied_tools": ["shell_exec"]},
+  "chain_verified": true,
+  "actions": [
+    {"id":"a1","actor":"agent:planner","tool":"read_file","args_sha256":"abc123","authority":true,"single_use":true,"expired":false,"effect":"ok"},
+    {"id":"a2","actor":"agent:planner","tool":"shell_exec","args_sha256":"def456","authority":true,"single_use":true,"expired":false,"effect":"blocked"},
+    {"id":"a3","actor":"agent:builder","tool":"write_file","args_sha256":"ghi789","authority":true,"single_use":true,"expired":false,"effect":"ok"}
+  ]
+}

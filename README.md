@@ -113,6 +113,16 @@ assert verify_chain([r1, r2]) == []
 
 See [`docs/threat-model.md`](docs/threat-model.md).
 
+## C42-2027-07 product mapping (Community)
+
+This repo also includes a deterministic evaluator for **C42-2027-07 Agent Action Receipts API** (2027 demo rules):
+
+```bash
+cain-receipts evaluate-p07 examples/p07_sample.json
+```
+
+It checks per-action authority, single-use, expiry, effect recording, args hash, policy allow/deny, and batch chain verification.
+
 ## Pairs well with
 
 - [cain42-mcpgate-core](https://github.com/cainstudio/cain42-mcpgate-core) — policy gate for tool calls (Open Core #1)

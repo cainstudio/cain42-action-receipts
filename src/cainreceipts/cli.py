@@ -79,6 +79,14 @@ def cmd_verify_manifest(args: argparse.Namespace) -> int:
     return 0 if result["ok"] else 2
 
 
+def cmd_evaluate(args: argparse.Namespace) -> int:
+    from .p07_rules import evaluate_action_receipts
+    sample = json.loads(Path(args.sample).read_text(encoding="utf-8"))
+    result = evaluate_action_receipts(sample)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["verdict"] == "ALL_RECEIPTED" else 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cain-receipts", description="CAIN-42 Action Receipts: create and verify hash-chained agent action receipts.")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -107,6 +115,10 @@ def build_parser() -> argparse.ArgumentParser:
     vm.add_argument("--manifest", required=True)
     vm.add_argument("--dir", required=True)
     vm.set_defaults(func=cmd_verify_manifest)
+
+    ev = sub.add_parser("evaluate-p07", help="Evaluate C42-2027-07 Agent Action Receipts sample")
+    ev.add_argument("sample", help="Path to sample JSON")
+    ev.set_defaults(func=cmd_evaluate)
 
     return p
 
