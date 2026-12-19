@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cain42-action-receipts"
+version = "0.1.0"
+description = "CAIN-42 Action Receipts (Open Core): signed/hash-chained receipts for AI agent actions + offline verifier."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "FIRME AI CORPORATION"}]
+dependencies = []
+
+[project.optional-dependencies]
+crypto = ["cryptography>=42.0.0"]
+
+[project.scripts]
+cain-receipts = "cainreceipts.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
