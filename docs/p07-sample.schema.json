@@ -1,0 +1,9 @@
+{
+  "type":"object",
+  "required":["actions","chain_verified"],
+  "properties":{
+    "chain_verified":{"type":"boolean"},
+    "policy":{"type":"object"},
+    "actions":{"type":"array","items":{"type":"object","required":["id","tool","authority","single_use","effect"],"properties":{"id":{"type":"string"},"actor":{"type":"string"},"tool":{"type":"string"},"args_sha256":{"type":"string"},"authority":{"type":"boolean"},"single_use":{"type":"boolean"},"expired":{"type":"boolean"},"effect":{"type":"string"}}}}
+  }
+}

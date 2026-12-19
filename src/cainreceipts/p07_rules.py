@@ -15,7 +15,13 @@ def _c(i: str, ok: bool, detail: str) -> dict:
     return {"id": i, "ok": bool(ok), "detail": detail}
 
 def evaluate_action_receipts(sample: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(sample, dict):
+        return {"product":"C42-2027-07","name":"Agent Action Receipts API","verdict":"ERROR","checks":[],"extra":{"error":"sample must be object"}}
     actions = sample.get("actions") or []
+    if not isinstance(actions, list):
+        return {"product":"C42-2027-07","name":"Agent Action Receipts API","verdict":"ERROR","checks":[],"extra":{"error":"actions must be list"}}
+    if len(actions) > 1000:
+        return {"product":"C42-2027-07","name":"Agent Action Receipts API","verdict":"ERROR","checks":[],"extra":{"error":"too many actions (>1000)"}}
     pol = sample.get("policy") or {}
     denied = set(pol.get("denied_tools") or [])
     checks = []

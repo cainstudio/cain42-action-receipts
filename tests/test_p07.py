@@ -27,3 +27,7 @@ def test_broken_chain_is_gap():
     s=good(); s['chain_verified']=False
     r=evaluate_action_receipts(s)
     assert r['verdict']=='RECEIPT_GAPS'
+
+def test_bad_input():
+    r=evaluate_action_receipts("nope")
+    assert r['verdict']=='ERROR'
