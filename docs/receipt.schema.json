@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"CAIN Action Receipt v1",
+  "type":"object",
+  "required":["type","timestamp","actor","action","decision","inputs","outputs","metadata","prev_hash","receipt_hash"],
+  "properties":{
+    "type":{"type":"string"},
+    "timestamp":{"type":"string"},
+    "actor":{"type":"string"},
+    "action":{"type":"string"},
+    "tool":{"type":["string","null"]},
+    "decision":{"type":"string"},
+    "inputs":{"type":"object"},
+    "outputs":{"type":"object"},
+    "metadata":{"type":"object"},
+    "prev_hash":{"type":["string","null"]},
+    "receipt_hash":{"type":"string"},
+    "signature":{"type":"object"}
+  }
+}

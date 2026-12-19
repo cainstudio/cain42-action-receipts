@@ -79,6 +79,29 @@ def cmd_verify_manifest(args: argparse.Namespace) -> int:
     return 0 if result["ok"] else 2
 
 
+def cmd_keygen(args: argparse.Namespace) -> int:
+    from .crypto import generate_ed25519_keypair, save_pem
+    priv,pub = generate_ed25519_keypair(); save_pem(args.private,priv); save_pem(args.public,pub)
+    print(json.dumps({"ok":True,"private":args.private,"public":args.public}))
+    return 0
+
+def cmd_sign(args: argparse.Namespace) -> int:
+    from .crypto import sign_receipt, load_pem
+    receipt=json.loads(Path(args.receipt).read_text()); signed=sign_receipt(receipt, load_pem(args.private_key))
+    Path(args.out).write_text(json.dumps(signed,ensure_ascii=False,indent=2)+"\n")
+    print(json.dumps({"ok":True,"out":args.out})); return 0
+
+def cmd_verify_sig(args: argparse.Namespace) -> int:
+    from .crypto import verify_signature, load_pem
+    receipt=json.loads(Path(args.receipt).read_text()); ok,msg=verify_signature(receipt, load_pem(args.public_key))
+    print(json.dumps({"ok":ok,"message":msg})); return 0 if ok else 2
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    from .api import serve
+    print(json.dumps({"ok":True,"host":args.host,"port":args.port,"ledger":args.ledger}))
+    serve(args.ledger, host=args.host, port=args.port); return 0
+
+
 def cmd_evaluate(args: argparse.Namespace) -> int:
     from .p07_rules import evaluate_action_receipts
     sample = json.loads(Path(args.sample).read_text(encoding="utf-8"))
@@ -119,6 +142,12 @@ def build_parser() -> argparse.ArgumentParser:
     ev = sub.add_parser("evaluate-p07", help="Evaluate C42-2027-07 Agent Action Receipts sample")
     ev.add_argument("sample", help="Path to sample JSON")
     ev.set_defaults(func=cmd_evaluate)
+
+    kg = sub.add_parser("keygen", help="Generate Ed25519 keypair")
+    kg.add_argument("--private", required=True); kg.add_argument("--public", required=True); kg.set_defaults(func=cmd_keygen)
+    sg = sub.add_parser("sign", help="Sign a receipt JSON file"); sg.add_argument("receipt"); sg.add_argument("--private-key", required=True); sg.add_argument("--out", required=True); sg.set_defaults(func=cmd_sign)
+    vs = sub.add_parser("verify-sig", help="Verify receipt signature"); vs.add_argument("receipt"); vs.add_argument("--public-key", required=True); vs.set_defaults(func=cmd_verify_sig)
+    sv = sub.add_parser("serve", help="Run local HTTP API server"); sv.add_argument("--ledger", required=True); sv.add_argument("--host", default="127.0.0.1"); sv.add_argument("--port", type=int, default=8788); sv.set_defaults(func=cmd_serve)
 
     return p
 
